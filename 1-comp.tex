@@ -1,0 +1,305 @@
+\setcounter{section}{0}
+\chapter{Komplex számok}
+
+\section{Algebrai háttér}
+
+\subsection{Magmák}
+
+\dfn{Félcsoport} { \label{dfn:felcsop}
+	$(\mathcal{G}, +)$ \textbf{félcsoport}, ha $+$
+	\begin{enumerate}
+		\item Asszociatív:\\
+			$\forall x,y,z\in \mathcal{G}:$
+			$$x+(y+z) = (x+y)+z$$
+	\end{enumerate}
+}
+\dfn{Monoid} { \label{dfn:monoid}
+	$(\mathcal{G}, +)$ \textbf{monoid}, ha $+$
+	\begin{enumerate}
+		\item Asszociatív:\\
+			$\forall x,y,z\in \mathcal{G}:$
+			$$x+(y+z) = (x+y)+z$$
+		\item Egységelemes:\\
+			$\exists e \in \mathcal{G}, \forall x\in \mathcal{G}:$
+			$$e+x = x+e = x$$
+	\end{enumerate}
+}
+\dfn{Csoport} { \label{dfn:csop}
+	$(\mathcal{G}, +)$ \textbf{csoport}, ha $+$
+	\begin{enumerate}
+		\item Asszociatív:\\
+			$\forall x,y,z\in \mathcal{G}:$
+			$$x+(y+z) = (x+y)+z$$
+		\item Egységelemes:\\
+			$\exists e \in \mathcal{G}, \forall x\in \mathcal{G}:$
+			$$e+x = x+e = x$$
+		\item Létezik inverz:\\
+			$\forall x\in \mathcal{G}, \exists -x\in \mathcal{G}:$
+			$$x+(-x) = (-x)+x = e$$
+	\end{enumerate}
+}
+\thm{Csoport egységelem unicitás} {
+	Minden csoportnak csak egy egységeleme van
+
+	\pf{Bizonyítás}{
+		$e_1 = e_1 + e_2 = e_2$
+	}
+}
+
+\dfn{Ábel-csoport} { \label{dfn:abelcsop}
+	\textbf{Kommutatív} csoport (\ref{dfn:csop})
+	$$\forall x,y\in \mathcal{G}: x+y=y+x$$
+}
+
+\dfn{Csoporthomomorfizmus} { \label{dfn:csophom}
+	Legyenek $(\mathcal{G}_1, \top), (\mathcal{G}_2, \bot)$ csoportok $e_1\in \mathcal{G}_1$, illetve $e_2\in \mathcal{G}_2$ egységelemekkel, ekkor $\varphi: \mathcal{G}_1 \to \mathcal{G}_2$ csoporthomomorfizmus, ha:
+	\begin{enumerate}
+		\item $\varphi(e_1) = e_2$
+		\item $\forall g_1,g_2\in \mathcal{G}_1:$
+			$$\varphi(g_1 \top g_2) = \varphi(g_1)\bot\varphi(g_2)$$
+	\end{enumerate}
+}
+\nt{Ebből a definicióból következik, hogy $\forall g\in \mathcal{G}_1: \varphi(g^{-1}) = \varphi(g)^{-1}$, ahol $g^{-1}$ az inverzelemet jelöli}
+
+\dfn{Csoportizomorfizmus}{ \label{dfn:csopizo}
+	Ha $\varphi: \mathcal{G}_1\to \mathcal{G}_2$ csoporthomomorfizmus, és bijekció, akkor \textbf{izomorfizmus}
+}
+
+\dfn{Részcsoport}{ \label{dfn:reszcsop}
+	Legyen $(\mathcal{G}, \bot)$ csoport, $e\in \mathcal{G}$ egységelemmel. $\mathcal{H}\subseteq \mathcal{G}$, $\mathcal{H}\neq\emptyset$ $\mathcal{G}$ \textbf{részcsoportja}, ha:
+	\begin{enumerate}
+		\item $\forall x,y\in \mathcal{H}$:
+			$$x\bot y \in \mathcal{H}$$
+		\item $\forall a\in \mathcal{H}$:
+			$$a^{-1} \in \mathcal{H}$$
+	\end{enumerate}
+}
+\nt{Következik, hogy $e\in \mathcal{H}$}
+
+\dfn{Normálosztó}{ \label{dfn:normoszt}
+	Legyen $\mathcal{H}$ $\mathcal{G}$ részcsoportja.\\
+	$\mathcal{H}$ \textbf{normálosztó}, ha 
+	$$\forall g\in\mathcal{G}: g\mathcal{H}g^{-1} \subseteq \mathcal{H}$$
+}
+
+\dfn{Egyszerű csoport} {
+	$\mathcal{G}$ csoport \textbf{egyszerű}, ha:\\
+	$\forall \mathcal{H}\subseteq \mathcal{G}$ normálosztó $\implies \mathcal{H}=\{e\},\mathcal{G}$
+}
+
+\subsection{Gyűrűk, ideálok}
+
+\dfn{Gyűrű} { \label{dfn:gyuru}
+	$(R, +, \cdot )$, ahol:
+	\begin{enumerate}
+		\item $(R, +)$ Ábel-csoport $0_R$ egységelemmel (\ref{dfn:abelcsop})
+		\item $(R, \cdot )$ Félcsoport (asszociatív) (\ref{dfn:felcsop})
+		\item $\cdot$ disztribútív $+$-ra:\\
+			$\forall a,x,y\in K:$
+			$$a\cdot(x+y) = a\cdot x + a\cdot y$$
+			$$(x+y)\cdot a = x\cdot a + y\cdot a$$
+	\end{enumerate}
+}
+\dfn{Egységelemes gyűrű} { \label{dfn:egysgyuru}
+	$(R, +, \cdot )$ gyűrű \textbf{egységelemes}, ha $(R, \cdot )$ monoid (\ref{dfn:monoid}), avagy egységelemes félcsoport, $1_R$ egységelemmel. 
+}
+\dfn{Kommutatív gyűrű} { \label{dfn:kommgyuru}
+	$(R, +, \cdot )$ gyűrű \textbf{kommutatív}, ha $\cdot$ kommutatív.
+}
+\dfn{Zérusosztómentes gyűrű} { \label{dfn:zerosztgyuru}
+	$(R, +, \cdot )$ gyűrű \textbf{zérusosztómentes}, ha 
+	$$\nexists a, b\in R, a\neq 0\neq b: a b = 0$$
+}
+\dfn{Nem elfajult gyűrű} { \label{dfn:nemelfgyuru}
+	$(R, +, \cdot )$ gyűrű \textbf{nem elfajult}, ha $|R|\ge 2$, avagy $R\neq\{0_R\}$
+}
+\dfn{Integritástartomány} { \label{dfn:integrtart}
+	A \textit{nem elfajult}, \textit{kommutatív}, \textit{egységelemes}, \textit{zérusosztómentes} gyűrűket \textbf{integritástartománynak} hívjuk.
+}
+\ex{}{Az egész számok gyűrűje \textbf{integritástartomány}}
+
+\dfn{Gyűrűideál}{ \label{dfn:gyuruideal}
+	$(R, +, \cdot )$ gyűrű egy nemüres $I\subseteq R$ részhalamazát $R$ \textbf{ideáljának} nevezzük, ha:
+	\begin{enumerate}
+		\item $I$ zárt az ($R$-ben lévő) összeadásra, additív inverzképzésre:
+			$$\forall i,j\in I: i+j\in I, -i\in I$$
+		\item bármely $I$ beli elem szorozva bármely $R$ beli elemmel eleme $I$-nek:
+			$$\forall i\in R, r\in R: r\cdot i\in I, i\cdot r\in I$$
+	\end{enumerate}
+}
+\nt{Ekvivalens definició lenne: $I$ olyan \textit{részgyűrű}, ahol az $I$-n belüli, és kívüli szorzás is $I$ beli}
+
+\dfn{Generált főideál} {\label{dfn:genfoideal}
+	Legyen $(R, +, \cdot )$ egységelemes (\ref{dfn:egysgyuru}), kommutatív (\ref{dfn:kommgyuru}), zérusosztómentes (\ref{dfn:zerosztgyuru}) gyűrű, és $a\in R$. \\
+	Ekkor $\langle a \rangle=\{ra | r\in R\}$-t az \textbf{$a$ által generált főideálnak nevezzük}.
+}
+\thm{Az $\langle a \rangle$ főideál az $a$ elemet tartalmazó \textit{legszűkebb} ideál.}
+
+\dfn{Egyszerű gyűrű} { \label{dfn:egyszgyuru}
+	$(R, +, \cdot )$ gyűrű \textbf{egyszerű}, ha $R$-nek $\{0_R\}$-n és $R$-en kívül nincs ideálja.
+}
+
+\dfn{Polinómgyűrű} { \label{dfn:polgyuru}
+	Legyen $(R, +, \cdot)$ kommutatív gyűrű (\ref{dfn:kommgyuru}).\\
+	Ekkor $R[x] := \{a_0 + a_1\cdot x + a_1\cdot x^2 + \dots + a_n x^n \bigr\rvert a_i \in R\}$
+}
+\thm{$R[x]$ integritástartomány (\ref{dfn:integrtart})}
+
+\subsection{Testek, rendezés}
+
+\dfn{Test} { \label{dfn:test}
+	$(K, +, \cdot)$ test, ha:
+	\begin{enumerate}
+		\item $(K, +)$ Ábel-csoport(\ref{dfn:abelcsop})
+		\item $(K\setminus\{0_K\}, \cdot)$ Ábel-csoport(\ref{dfn:abelcsop}), ahol $0_K$ az additív csoport egységeleme
+		\item $\cdot$ disztribútív $+$-ra:\\
+			$\forall a,x,y\in K:$
+			$$a\cdot(x+y) = a\cdot x + a\cdot y$$
+	\end{enumerate}
+}
+\nt{$0_K \neq 1_K$, ahol $0_K$ az additív, $1_K$ pedig a multiplikatív csoport egységeleme, mert $0_K \notin (K\setminus\{0_K\})$
+	\label{nt:0neq1}
+}
+\thm{Minden test egyszerű gyűrű (\ref{dfn:egyszgyuru})}
+
+\dfn{Lineáris rendezés} { \label{dfn:linren}
+	$X$ halmaz lineáris rendezése $\leq$, ha $\leq$:
+	\begin{enumerate}
+		\item Reflexív:\\ 
+			$\forall a\in X:$ 
+			$$a\leq a$$
+		\item Antiszimmetrikus: \\
+			$\forall a,b\in X:$
+			$$a\leq b \land b\leq a \implies a = b$$
+		\item Tranzitív: \\
+			$\forall a,b,c\in X$
+			$$a\leq b \land b\leq c \implies a\leq c$$
+		\item Összehasonlíthatóság (Kizárt harmadik): \\
+			$\forall a,b \in X$
+			$$a\leq b \lor b\leq a$$
+	\end{enumerate}
+}
+
+\dfn{Rendezett test} { \label{dfn:rendtest}
+	$(K, +, \cdot, \leq)$ rendezett testet alkot, ha:
+	\begin{enumerate}
+		\item $(K, +, \cdot)$ test (\ref{dfn:test})
+		\item $\leq$ lineáris rendezés (\ref{dfn:linren}) K felett, amire
+			\begin{enumerate}
+				\item $\forall x,y,z\in K:$
+					$$x\leq y \implies x+z\leq y+z$$
+				\item $\forall x,y,z\in K:$ 
+					$$0_K\leq z \land x\leq y\implies x\cdot z\leq y\cdot z$$
+			\end{enumerate}
+	\end{enumerate}
+}
+
+\dfn{Felülről korlátos részhalmaz} { \label{dfn:felkorl}
+	$A\subseteq (X, \leq )$ felülről korlátos, ha $\exists K\in X: \forall a\in A: a\leq K$. Ahol $\leq$ lineáris rendezés $X$ felett.
+}
+
+\dfn{Teljesen rendezett test} { \label{dfn:teljrendtest}
+	$K$ rendezett test (\ref{dfn:rendtest}) \textbf{teljesen rendezett test}, ha $K$ minden nem üres, felülről korlátos részhalmazának (\ref{felkorl}) létezik szuprémuma (legkisebb felső korlátja).
+}
+\nt{Ekvivalens definició lenne alulról korlátossággal és infimummal}
+
+\section{Valós számok}
+
+\dfn{Valós számtest} {
+	A valós számok halmaza ($\RR$) egy \textbf{teljesen rendezett test} (\ref{dfn:teljrendtest})
+}
+\thm{Rendezett test izomorfia tétel}{Bármely két teljesen rendezett test között létezik egyértelmű, rendezést és testműveleteket megőrző izomorfizmus.}
+\nt{Ez a tétel biztosítja a valós számok egyértelműségét}
+
+\begin{claim}{$\forall x\in\RR: 0\cdot x = 0$}{}
+	\pf{Bizonyítás}{
+		$$0\cdot x = (0 + 0)\cdot x = 0\cdot x + 0\cdot x\hspace{1em} \mathbin{/} - (0\cdot x)$$
+		$$0\cdot x - 0\cdot x = 0\cdot x + 0\cdot x - 0\cdot x$$
+		$$0 = 0\cdot x$$
+	}
+\end{claim}
+
+\begin{claim}{$-x = (-1)\cdot x$}{}
+	\pf{Bizonyítás}{
+		\begin{equation}
+			0\cdot x \overset{\text{add.inv.}}{=} (1+(-1))\cdot x \overset{\text{disztr.}}{=} 1\cdot x + (-1)\cdot x \\
+		\end{equation}
+		$$0 = 0\cdot x = (1+(-1))\cdot x = x+(-1)\cdot x$$
+		$$0 = x + (-1)\cdot x$$
+		$$-x = (-1) x$$
+	}
+\end{claim}
+\nt{Eddig a negatívat összeadással vezettük le}
+
+\thm{$\forall x\in\RR: 0\leq x^2$}
+
+\begin{claim}{$0 \le 1$}{}
+	\pf{Bizonyítás}{
+		Tudjuk, hogy $0 \neq 1$ (\ref{nt:0neq1})\\
+		Illetve $\forall x\in\RR: 0\leq x^2$\\
+		Tehát $0\leq 1$\\
+		Ebből: $0\le 1$
+	}
+\end{claim}
+
+\section{Komplex számok}
+
+\dfn{Komplex számtest}{
+	Az $\RR \times \RR$, avagy ($\RR^2$) rendezett párokat a következő azonosságokkal ellátva:
+	\begin{enumerate}
+		\item $(a, b)+(x,y) := (a+x, b+y)$
+		\item $(a, b)\cdot (x,y) := (ax-by, ay + bx)$
+	\end{enumerate}
+	\textbf{komplex számoknak}($\CC$) hívjuk.
+}
+\nt{A komplex számok az előbb definiált műveletekkel testet alkotnak.}
+
+\jel{}{
+	$$i:=(0,1)$$
+    $$i^2=-1$$
+
+    A valós számokat az $(a,0)$ alakú komplex számokkal
+    azonosítjuk, így:
+    $$(a,b)=a+ib$$
+}
+
+\thm{$\CC$ nem egy rendezett test}
+
+\dfn{$z=a+bi$}{
+	\begin{enumerate}
+		\item Valós rész:\\
+			$\Re(z) = \operatorname{Re} z := a$
+		\item Képzetes rész:\\
+			$\Im(z) = \operatorname{Im} z := b$
+		\item (komplex) Konjugált:\\
+			$\bar z := a-bi$
+		\item Abszolútérték:\\
+			$|z| := \sqrt{a^2+b^2}$
+		\item Argumentum\\
+			\begin{equation}
+			\operatorname{arg} z := 
+				\begin{cases}
+					\lt(\operatorname{arccos} \frac{a}{\sqrt{a^2+b^2}}\rt)\cdot \frac{b}{|b|} & \text{, ha } b\neq 0\\
+					0 & \text{, ha } b = 0, a > 0\\
+					\pi &\text{, ha } b = 0, a < 0\\
+					\text{nem definiált}&\text{ , ha } z=0
+				\end{cases}
+			\end{equation}
+
+	\end{enumerate}
+}
+
+\section{Analízis kitekintés}
+
+\dfn{Konvergencia}{
+	$a:\NN \to \CC$, $\sum_{n=0}^\infty a_n$ sor konvergens, ha
+	$$\exists A\in\CC: \forall\varepsilon > 0, \exists N\in\NN,\forall n\in\NN, n>N:$$
+	$$\lt|\sum_{k=0}^n a_k - A\rt| < \varepsilon$$
+}
+\dfn{Abszolút konvergencia}{
+	$a:\NN \to \CC$ $\sum_{n=0}^\infty a_n$ abszolút konvergens, ha $\sum_{n=0}^\infty |a_n|$ konvergens
+}
+\thm{}{
+	Ha $\sum_{n=0}^\infty a_n$ abszolút konvergens, akkor a tagjait bármilyen más $\sigma : \NN \leftrightarrow \NN$ permutációval összegezve, $\sum_{n=0}^\infty a_{\sigma(n)}$ is ugyanahoz az értékhez konvergál.
+}
+

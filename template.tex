@@ -1,0 +1,43 @@
+\documentclass{report}
+
+\usepackage[magyar]{babel}
+\renewcommand{\contentsname}{Tartalomjegyzék}
+\renewcommand{\chaptername}{Tétel}
+\addto\captionsmagyar{ \renewcommand{\chaptername}{Tétel} }
+
+\input{preamble}
+\input{macros}
+\input{letterfonts}
+
+
+\title{\Huge{\bfseries{VMA Jegyzet}\\ \hspace{4cm}-- A A}}
+\author{\huge{ - SM - }}
+\date{2026}
+
+ 
+\begin{document}
+ 
+\thispagestyle{empty}
+\mytitleb{Vektor-, Mátrixalgebra}{Tanár: Andai Attila}{Jegyezetelte: Sándor Mátyás}{2026}
+\newpage
+
+\pdfbookmark[section]{\contentsname}{toc}
+\tableofcontents
+\pagebreak
+
+\include{1-comp.tex}
+\include{2-trig.tex}
+\include{3-pol-kn.tex}
+\include{4-r3.tex}
+\include{5-vektort.tex}
+\include{6-skalvekt.tex}
+\include{7-linlek.tex}
+\include{8-det.tex}
+\include{9-linegyet.tex}
+\include{10-spektr-normop.tex}
+\include{11-spektralfel.tex}
+\include{12-pozop.tex}
+\include{13-blokk-sylv.tex}
+
+
+\end{document}
