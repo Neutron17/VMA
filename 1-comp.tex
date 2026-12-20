@@ -87,6 +87,26 @@
 	$\forall \mathcal{H}\subseteq \mathcal{G}$ normálosztó $\implies \mathcal{H}=\{e\},\mathcal{G}$
 }
 
+\dfn{Ciklikus csoport} { \label{dfn:ciklcsop}
+	$\mathcal{G}$ csoport \textbf{ciklikus}, ha $\exists a\in\mathcal{G}, \forall b\in\mathcal{G}, \exists n\in\ZZ: b=a^n$
+}
+\jel{$a$ által generált ciklikus csoport}{$\mathcal{G} = \langle a\rangle = \{e, a, a^2, \dots, a^{n-1}\}$}
+
+\dfn{Csoport elemének rangja} { \label{dfn:csoprang}
+	$\operatorname{ord}(a) = n$, ahol\\
+	$a\in \mathcal{G}$ és $n\in\NN^{+}$ a legkisebb szám, amire $a^n = e$.
+}
+\ex{}{
+	$$C_4 = \{e, r, r^2, r^3\}$$
+	$$\operatorname{ord}(e) = 1$$
+	$$\operatorname{ord}(r) = 4$$
+	$$\operatorname{ord}(r^2) = 2$$
+	$$\operatorname{ord}(r^3) = 4$$
+}
+
+\begin{claim}{$\forall a\in\mathcal{G}: \operatorname{ord}(a) = |\langle a\rangle|$}{}
+\end{claim}
+
 \subsection{Gyűrűk, ideálok}
 
 \dfn{Gyűrű} { \label{dfn:gyuru}
@@ -124,26 +144,60 @@
 		\item $I$ zárt az ($R$-ben lévő) összeadásra, additív inverzképzésre:
 			$$\forall i,j\in I: i+j\in I, -i\in I$$
 		\item bármely $I$ beli elem szorozva bármely $R$ beli elemmel eleme $I$-nek:
-			$$\forall i\in R, r\in R: r\cdot i\in I, i\cdot r\in I$$
+			$$\forall i\in I, r\in R: r\cdot i\in I, i\cdot r\in I$$
 	\end{enumerate}
 }
-\nt{Ekvivalens definició lenne: $I$ olyan \textit{részgyűrű}, ahol az $I$-n belüli, és kívüli szorzás is $I$ beli}
+
+\dfn{Maximális ideál}{
+	Legyen $I$ az $(R, +,\cdot)$ gyűrű ideálja.\\
+    $I$ maximális ideál, ha $I\neq R$, és
+    \[
+        \forall J\trianglelefteq R:
+        \quad I\subseteq J\implies (J=I\lor J=R).
+    \]
+
+
+}
 
 \dfn{Generált főideál} {\label{dfn:genfoideal}
-	Legyen $(R, +, \cdot )$ egységelemes (\ref{dfn:egysgyuru}), kommutatív (\ref{dfn:kommgyuru}), zérusosztómentes (\ref{dfn:zerosztgyuru}) gyűrű, és $a\in R$. \\
+	Legyen $(R, +, \cdot )$ egységelemes (\ref{dfn:egysgyuru}), kommutatív (\ref{dfn:kommgyuru}) gyűrű, és $a\in R$. \\
 	Ekkor $\langle a \rangle=\{ra | r\in R\}$-t az \textbf{$a$ által generált főideálnak nevezzük}.
 }
 \thm{Az $\langle a \rangle$ főideál az $a$ elemet tartalmazó \textit{legszűkebb} ideál.}
 
-\dfn{Egyszerű gyűrű} { \label{dfn:egyszgyuru}
+\dfn{Egyszerű gyűrű} { \label{dfn:egysgyuru}
 	$(R, +, \cdot )$ gyűrű \textbf{egyszerű}, ha $R$-nek $\{0_R\}$-n és $R$-en kívül nincs ideálja.
 }
 
 \dfn{Polinómgyűrű} { \label{dfn:polgyuru}
 	Legyen $(R, +, \cdot)$ kommutatív gyűrű (\ref{dfn:kommgyuru}).\\
-	Ekkor $R[x] := \{a_0 + a_1\cdot x + a_1\cdot x^2 + \dots + a_n x^n \bigr\rvert a_i \in R\}$
+Ekkor $R[x] := \{a_0 + a_1\cdot x + a_2\cdot x^2 + \dots + a_n x^n \bigr\rvert a_i \in R\}$
 }
-\thm{$R[x]$ integritástartomány (\ref{dfn:integrtart})}
+\thm{Ha $R$ integritástartomány, $R[x]$ integritástartomány (\ref{dfn:integrtart})}
+
+\dfn{Faktorgyűrű} {\label{dfn:faktgyuru}
+	Legyen $(R, +, \cdot)$ egységelemes, kommutatív gyűrű, $I\trianglelefteq R$ pedig ideál.
+	Definiáljuk az alábbi ekvivalenciarelációt:
+    \[
+        a\sim b
+        \iff a-b\in I.
+    \]
+
+    Az ekvivalenciaosztályokat maradékosztályoknak nevezzük:
+    \[
+        [a]=a+I=\{a+i\mid i\in I\}.
+    \]
+
+    Az $R/I$ faktorgyűrű a maradékosztályok halmaza
+    az alábbi műveletekkel:
+    \[
+        (a+I)+(b+I):=(a+b)+I,
+    \]
+    \[
+        (a+I)(b+I):=(ab)+I.
+    \]
+
+}
 
 \subsection{Testek, rendezés}
 
@@ -160,7 +214,9 @@
 \nt{$0_K \neq 1_K$, ahol $0_K$ az additív, $1_K$ pedig a multiplikatív csoport egységeleme, mert $0_K \notin (K\setminus\{0_K\})$
 	\label{nt:0neq1}
 }
-\thm{Minden test egyszerű gyűrű (\ref{dfn:egyszgyuru})}
+\thm{Minden test egyszerű gyűrű (\ref{dfn:egysgyuru})}
+
+\thm{Ha $K$ test, $K \big/ \langle f \rangle $ akkor, és csak akkor test, ha $f$ irreducibilis \label{thm:idealtest}}
 
 \dfn{Lineáris rendezés} { \label{dfn:linren}
 	$X$ halmaz lineáris rendezése $\leq$, ha $\leq$:
@@ -199,7 +255,7 @@
 }
 
 \dfn{Teljesen rendezett test} { \label{dfn:teljrendtest}
-	$K$ rendezett test (\ref{dfn:rendtest}) \textbf{teljesen rendezett test}, ha $K$ minden nem üres, felülről korlátos részhalmazának (\ref{felkorl}) létezik szuprémuma (legkisebb felső korlátja).
+	$K$ rendezett test (\ref{dfn:rendtest}) \textbf{teljesen rendezett test}, ha $K$ minden nem üres, felülről korlátos részhalmazának (\ref{dfn:felkorl}) létezik szuprémuma (legkisebb felső korlátja).
 }
 \nt{Ekvivalens definició lenne alulról korlátossággal és infimummal}
 
@@ -222,7 +278,7 @@
 \begin{claim}{$-x = (-1)\cdot x$}{}
 	\pf{Bizonyítás}{
 		\begin{equation}
-			0\cdot x \overset{\text{add.inv.}}{=} (1+(-1))\cdot x \overset{\text{disztr.}}{=} 1\cdot x + (-1)\cdot x \\
+			0\cdot x \overset{\text{add.inv.}}{=} (1+(-1))\cdot x \overset{\text{disztr.}}{=} 1\cdot x + (-1)\cdot x
 		\end{equation}
 		$$0 = 0\cdot x = (1+(-1))\cdot x = x+(-1)\cdot x$$
 		$$0 = x + (-1)\cdot x$$
@@ -231,14 +287,16 @@
 \end{claim}
 \nt{Eddig a negatívat összeadással vezettük le}
 
-\thm{$\forall x\in\RR: 0\leq x^2$}
+\thm{$\forall x\in\RR: 0\leq x^2$ \label{thm:rendtestnegyzet}}
+
+\nt{Illetve általánosabban minden rendezett testben}
 
 \begin{claim}{$0 \le 1$}{}
 	\pf{Bizonyítás}{
 		Tudjuk, hogy $0 \neq 1$ (\ref{nt:0neq1})\\
 		Illetve $\forall x\in\RR: 0\leq x^2$\\
 		Tehát $0\leq 1$\\
-		Ebből: $0\le 1$
+		Ebből: $0 < 1$
 	}
 \end{claim}
 
@@ -254,6 +312,13 @@
 }
 \nt{A komplex számok az előbb definiált műveletekkel testet alkotnak.}
 
+\dfn{Komplex számtest (alternatív definició)} {
+	$$\CC := \RR \lt[ x \rt] \big/ \langle x^2+1\rangle$$
+}
+\nt{Ez test a \ref{thm:idealtest} miatt, mert $x^2+1$ irreducibilis}
+
+\thm{Létezik a két definició között izomorfizmus}
+
 \jel{}{
 	$$i:=(0,1)$$
     $$i^2=-1$$
@@ -263,7 +328,14 @@
     $$(a,b)=a+ib$$
 }
 
-\thm{$\CC$ nem egy rendezett test}
+\thm{$\CC$ nem egy rendezett test}{
+	\pf{Bizonyítás}{
+		Tegyük fel, hogy $\CC$ rendezett test.\\
+		Rendezett testben: $\forall x\in\CC: 0\leq x^2$ (\ref{thm:rendtestnegyzet})\\
+		$i\in\CC\iff 0\leq -1\iff 1\leq 0$\\
+		ami ellentmond $0\leq 1$-nek, mert $0\neq 1$.
+	}
+}
 
 \dfn{$z=a+bi$}{
 	\begin{enumerate}
@@ -289,6 +361,12 @@
 	\end{enumerate}
 }
 
+\begin{claim}{$z\bar z = |z|^2$}{}
+	\pf{Bizonyítás}{
+			$$z\bar z = (a+bi)\cdot(a-bi) = a^2+b^2+abi-abi=a^2+b^2 = |z|^2$$
+	}
+\end{claim}
+
 \section{Analízis kitekintés}
 
 \dfn{Konvergencia}{
@@ -301,5 +379,28 @@
 }
 \thm{}{
 	Ha $\sum_{n=0}^\infty a_n$ abszolút konvergens, akkor a tagjait bármilyen más $\sigma : \NN \leftrightarrow \NN$ permutációval összegezve, $\sum_{n=0}^\infty a_{\sigma(n)}$ is ugyanahoz az értékhez konvergál.
+}
+
+\dfn{Trigonometrikus függvények}{
+	\begin{enumerate}
+		\item $$\operatorname{exp}(z) := \sum_{n=0}^\infty \frac{z^n}{n!}$$
+		\item $$\operatorname{sin}(z) := \sum_{n=0}^\infty (-1)^n \frac{z^{2n+1}}{(2n+1)!}$$
+		\item $$\operatorname{cos}(z) := \sum_{n=0}^\infty (-1)^n \frac{z^{2n}}{(2n)!}$$
+		\item $$\operatorname{sh}(z) := \sum_{n=0}^\infty \frac{z^{2n+1}}{(2n+1)!}$$
+		\item $$\operatorname{ch}(z) := \sum_{n=0}^\infty \frac{z^{2n}}{(2n)!}$$
+	\end{enumerate}
+}
+\begin{claim}{Ezek a sorok mind abszolút konvergensek}{}
+\end{claim}
+\begin{claim}{$\forall a,b\in\CC: \exp{a}\exp{b} = \exp{(a+b)}$}{}
+\end{claim}
+\thm{Euler-formula: $e^{ix}=i\sin{x}+\cos{x}$}{
+	\pf{Bizonyítás}{
+		$$e^{ix} = 1+\frac{ix}{1}+\frac{(ix)^2}{2!}+\frac{(ix)^3}{3!}+\frac{(ix)^4}{4!}+\frac{(ix)^5}{5!}+\frac{(ix)^6}{6!}+\dots$$
+		$$e^{ix} = 1+ix-\frac{x^2}{2!}-\frac{ix^3}{3!}+\frac{x^4}{4!}+\frac{ix^5}{5!}-\frac{x^6}{6!}+\dots$$
+		$\exp{x}$ abszolút konvergens, tehát a sorrend nem számít
+		$$e^{ix}=\lt(1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\dots\rt)+i\lt(x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\dots\rt)$$
+		$$e^{ix} = \cos{x} + i\sin{x}$$
+	}
 }
 
